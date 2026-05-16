@@ -1,0 +1,852 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preload" as="image" href="https://fsplay.com.br/wp-content/uploads/2026/04/fsplay-iptv.jpg?v=1776631721" fetchpriority="high"> 
+<style id="fsplay-vars-inline">:root {
+  --color-brand-primary: #0f1c2e;
+  --color-brand-secondary: #1a3a5c;
+  --color-brand-accent: #00c6ff;
+  --color-brand-accent-hover: #00a8e8;
+  --color-brand-gold: #f0a500;
+  --color-bg-dark: #080e17;
+  --color-bg-darker: #05090f;
+  --color-bg-card: #0d1b2a;
+  --color-bg-surface: #13243a;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a8b8cc;
+  --color-text-muted: #6b8099;
+  --color-error-live: #ff4d4f;
+  --font-primary: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --container-max: 1280px;
+  --header-h: 148px;
+  --shadow-glow-accent: 0 0 40px rgba(0, 198, 255, 0.12);
+}
+</style><meta name="robots" content="max-image-preview:large, index, follow, max-snippet, max-video-preview">
+<link rel="icon" type="image/png" sizes="32x32" href="images/simbolofsplay.png">
+<link rel="apple-touch-icon" href="images/simbolofsplay.png">
+<meta name="theme-color" content="#080E17">
+<style id="critical-css">/* FS Play — acima da dobra (inline no head; resto em style.min.css) */
+body{margin:0;background:var(--color-bg-dark);color:var(--color-text-primary);font-family:var(--font-primary);-webkit-font-smoothing:antialiased}
+/* —— do style.min.css (base + header + botões + hero) —— */
+/* FS Play — layout global + redesign home */
+body.has-fixed-header{padding-top:var(--header-h)}
+body.home-hero-film.has-fixed-header{padding-top:0!important}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15}
+a{color:var(--color-brand-accent)}
+a:hover{color:var(--color-brand-accent-hover)}
+.container{max-width:var(--container-max);margin:0 auto;padding:0 1.5rem}
+.container-narrow{max-width:720px}
+.skip-link{position:absolute;top:-100%;left:0;background:var(--color-brand-accent);color:#fff;padding:.75rem 1.5rem;z-index:9999;font-weight:600}
+.skip-link:focus{top:0}
+:focus-visible{outline:2px solid var(--color-brand-accent);outline-offset:3px}
+
+/* —— Header —— */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--header-h);transition:background .3s ease,border-color .3s ease,box-shadow .3s ease,backdrop-filter .3s ease;-webkit-backdrop-filter:blur(0)}
+body:not(.home-hero-film) .site-header{background:rgba(8,14,23,.98);border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body:not(.home-hero-film) .site-header.is-scrolled{box-shadow:0 4px 24px rgba(0,0,0,.35)}
+.home-hero-film .site-header:not(.is-scrolled){background:transparent;border-bottom:1px solid transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.home-hero-film .site-header.is-scrolled{background:rgba(8,14,23,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06);box-shadow:0 4px 24px rgba(0,0,0,.4)}
+.header-inner{max-width:var(--container-max);margin:0 auto;padding:0 1.5rem;height:100%;display:flex;align-items:center;gap:1rem;position:relative}
+.header-logo{display:flex;align-items:center;flex-shrink:0;line-height:0}
+.header-logo img,.header-logo .custom-logo-link img{display:block;height:min(96px,calc(var(--header-h) - 22px));max-height:min(96px,calc(var(--header-h) - 22px));width:auto;max-width:min(92vw,560px);object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 10px rgba(0,0,0,.92)) drop-shadow(0 0 2px rgba(255,255,255,.18))}
+.site-logo img,.custom-logo,.custom-logo-link img.custom-logo{display:block;height:72px;width:auto;max-width:280px;object-fit:contain;filter:drop-shadow(0 2px 10px rgba(0,0,0,.92)) drop-shadow(0 0 2px rgba(255,255,255,.18))}
+.menu-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0;margin-left:auto;background:transparent;border:0;border-radius:8px;cursor:pointer;color:#fff}
+.menu-toggle-bar{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.header-nav{display:flex;flex:1;justify-content:flex-end;margin-right:.5rem}
+.header-nav-list{display:flex;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end}
+.header-nav-list>li{margin:0}
+.nav-link{display:block;padding:.5rem .875rem;font-size:.9375rem;font-weight:500;color:rgba(255,255,255,.75);text-decoration:none;border-radius:8px;transition:background .2s ease,color .2s ease;white-space:nowrap}
+.nav-link:hover,.nav-link:focus,.header-nav-list .current-menu-item>a,.nav-link[aria-current="page"]{color:#fff;background:rgba(255,255,255,.06)}
+.header-cta{margin-left:.25rem;padding:.5rem 1.25rem;border-radius:var(--radius-full);font-size:.9375rem;font-weight:600;text-decoration:none;white-space:nowrap;color:#fff;background:linear-gradient(90deg,#00c6ff,#0072ff);box-shadow:0 4px 15px rgba(0,198,255,.3);transition:filter .2s ease,transform .2s ease,box-shadow .2s ease}
+.header-cta:hover,.header-cta:focus,.header-cta:focus-visible{color:#fff;filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,198,255,.4)}
+@media(max-width:1024px){
+  .menu-toggle{display:flex}
+  .header-inner{padding:0 .85rem;gap:.55rem}
+  .header-logo img,.header-logo .custom-logo-link img{max-width:min(62vw,220px);height:auto;max-height:54px}
+  .header-nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;padding:1rem 1.5rem 1.25rem;margin:0;background:rgba(8,14,23,.98);border-bottom:1px solid rgba(255,255,255,.06)}
+  .header-nav.nav-open{display:flex}
+  .header-nav-list{flex-direction:column;align-items:stretch;gap:0}
+  .nav-link{border-radius:6px;padding:.75rem 1rem}
+  .header-cta{display:none}
+}
+body.nav-is-open{overflow:hidden}
+@media(max-width:768px){
+  :root{--header-h:92px}
+  .header-logo img,.header-logo .custom-logo-link img{height:min(84px,calc(var(--header-h) - 18px));max-height:min(84px,calc(var(--header-h) - 18px));width:auto;max-width:min(88vw,480px);object-fit:contain;object-position:left center}
+}
+@media(max-width:480px){
+  .header-inner{padding:0 .7rem}
+  .header-logo img,.header-logo .custom-logo-link img{max-width:min(58vw,190px);max-height:48px}
+  .menu-toggle{width:40px;height:40px}
+}
+
+/* —— Botões —— */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:var(--radius-full);font-weight:600;font-size:1rem;text-decoration:none;border:none;cursor:pointer;transition:filter .2s ease,transform .2s ease,box-shadow .2s ease}
+.btn-primary{color:#fff;background:linear-gradient(90deg,#00c6ff,#0072ff);box-shadow:0 4px 18px rgba(0,198,255,.28)}
+.btn-primary:hover,.btn-primary:focus,.btn-primary:focus-visible{color:#fff;filter:brightness(1.08);transform:translateY(-1px)}
+.btn-secondary{color:var(--color-brand-accent);border:1.5px solid rgba(0,198,255,.55);background:transparent}
+.btn-secondary:hover{background:rgba(0,198,255,.08)}
+.btn-lg{padding:.9rem 2rem;font-size:1.05rem}
+.btn-badge{display:inline-block;margin-left:.35rem;padding:.15rem .5rem;border-radius:var(--radius-full);font-size:.75rem;font-weight:700;background:rgba(0,198,255,.15);border:1px solid rgba(0,198,255,.35);color:#00c6ff}
+.btn-tag{display:inline-block;margin-left:.35rem;padding:.15rem .5rem;border-radius:var(--radius-full);font-size:.75rem;font-weight:700;background:rgba(0,198,255,.15);border:1px solid rgba(0,198,255,.35);color:#00c6ff}
+
+/* —— Hero —— */
+.hero-section{position:relative;width:100%;min-height:100svh;min-height:100vh;display:flex;align-items:center;justify-content:flex-start;overflow:hidden;padding:0;background:linear-gradient(160deg,#060a10 0%,#0d1b2a 45%,#152a45 100%)}
+img.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:0}
+.hero-overlay{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,rgba(4,10,18,.9) 0%,rgba(4,12,20,.72) 38%,rgba(4,14,24,.48) 62%,rgba(3,8,16,.25) 100%)}
+.hero-overlay-top{position:absolute;top:0;left:0;right:0;height:140px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(4,10,18,.55) 0%,transparent 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:var(--container-max);margin:0 auto;padding:calc(var(--header-h) + .25rem) clamp(1.15rem,3.5vw,1.75rem) clamp(1.25rem,4vh,2.25rem);box-sizing:border-box}
+.hero-body{display:flex;flex-direction:column;align-items:flex-start;text-align:left;max-width:36rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 .75rem;padding:.4rem .85rem .4rem .65rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#00e5f0;background:rgba(0,229,240,.1);border:1px solid rgba(0,229,240,.35)}
+.hero-badge-icon{display:flex;color:#00e5f0;opacity:.95}
+.hero-title{font-size:clamp(2.05rem,4vw,3.45rem);font-weight:800;line-height:1.06;color:#fff;margin:0 0 .85rem;letter-spacing:-.03em;text-shadow:0 1px 10px rgba(0,0,0,.28)}
+.hero-title__block{display:block}
+.hero-title__block + .hero-title__block{margin-top:.08em}
+.hero-title__accent{color:#00e5f0}
+.hero-lead{font-size:clamp(.95rem,1.55vw,1.125rem);line-height:1.62;color:rgba(255,255,255,.82);margin:0 0 .5rem;max-width:31rem}
+a.hero-domain{display:inline-block;font-size:.9rem;font-weight:600;color:#00d4e8;margin:0 0 1.35rem;text-decoration:none;opacity:.95;letter-spacing:.02em}
+a.hero-domain:hover{text-decoration:underline;opacity:1}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin:0 0 1.1rem;width:100%;max-width:28rem}
+.hero-actions__primary{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;font-weight:700;box-shadow:0 8px 32px rgba(0,198,255,.35)}
+.hero-actions__arrow{flex-shrink:0;opacity:.95}
+.hero-actions__ghost{display:inline-flex;align-items:center;gap:.5rem;color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.04)}
+.hero-actions__ghost:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(0,229,240,.55)}
+.hero-actions__pill{margin-left:.15rem;padding:.2rem .5rem;border-radius:999px;font-size:.7rem;font-weight:800;background:rgba(0,229,240,.18);border:1px solid rgba(0,229,240,.4);color:#9ff8ff}
+.hero-micro{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem;list-style:none;margin:0;padding:0;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.62)}
+.hero-micro li{display:inline-flex;align-items:center;gap:.35rem}
+.hero-micro li::before{content:"✓";color:#00c6ff;font-size:.85em;font-weight:800}
+.hero-footnote{font-size:.65rem;line-height:1.5;color:rgba(255,255,255,.38);margin:.85rem 0 0;max-width:30rem}
+@media(max-width:768px){
+  .hero-overlay{background:linear-gradient(180deg,rgba(5,10,20,.88) 0%,rgba(5,10,20,.75) 45%,rgba(5,10,20,.55) 100%)}
+  .hero-actions{flex-direction:column;align-items:stretch;max-width:100%}
+  .hero-actions__primary,.hero-actions__ghost{width:100%;justify-content:center}
+}
+.home-hero-film .site-header:not(.is-scrolled) .nav-link{color:rgba(255,255,255,.92)}
+.home-hero-film .site-header:not(.is-scrolled) .nav-link:hover,.home-hero-film .site-header:not(.is-scrolled) .nav-link:focus,.home-hero-film .site-header:not(.is-scrolled) .header-nav-list .current-menu-item>a{color:#fff;background:rgba(255,255,255,.1)}
+.home-hero-film .site-header:not(.is-scrolled) .header-cta{box-shadow:0 4px 22px rgba(0,198,255,.35)}
+</style>
+<title>Teste IPTV 2026 Grátis | FS Play - O Melhor IPTV do Brasil</title>
+<meta name="description" content="Assine o melhor IPTV do Brasil com canais em 4K, filmes e séries. Teste IPTV grátis por 6 horas com suporte 24h e estabilidade 99,9%.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta property="og:site_name" content="FS Play IPTV">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Teste IPTV 2026 Grátis | FS Play - O Melhor IPTV do Brasil">
+<meta property="og:description" content="Assine o melhor IPTV do Brasil com canais em 4K, filmes e séries. Teste IPTV grátis por 6 horas com suporte 24h e estabilidade 99,9%.">
+<meta property="og:url" content="https://fsplay.com.br/">
+<meta property="og:image" content="https://fsplay.com.br/images/logo-fsplay.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FSPlayiptv">
+<meta name="twitter:title" content="Teste IPTV 2026 Grátis | FS Play - O Melhor IPTV do Brasil">
+<meta name="twitter:description" content="Assine o melhor IPTV do Brasil com canais em 4K, filmes e séries. Teste IPTV grátis por 6 horas com suporte 24h e estabilidade 99,9%.">
+<meta name="twitter:image" content="https://fsplay.com.br/images/logo-fsplay.png">
+<link rel="canonical" href="https://fsplay.com.br/">
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://fsplay.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffsplay.com.br%2F">
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://fsplay.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffsplay.com.br%2F&format=xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://fsplay.com.br/#website","url":"https://fsplay.com.br/","name":"FS Play IPTV","description":"O melhor IPTV do Brasil com canais ao vivo em 4K, suporte 24h e teste grátis.","inLanguage":"pt-BR","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://fsplay.com.br/?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://fsplay.com.br/#organization","name":"FS Play IPTV","url":"https://fsplay.com.br/","logo":{"@type":"ImageObject","url":"https://fsplay.com.br/images/logo-fsplay.png","width":200,"height":60},"areaServed":"BR","sameAs":[],"contactPoint":[{"@type":"ContactPoint","contactType":"customer service","availableLanguage":"pt-BR","telephone":"+5511999999999","email":"contato@fsplay.com.br"}]},{"@type":"LocalBusiness","@id":"https://fsplay.com.br/#localbusiness","name":"FS Play IPTV","url":"https://fsplay.com.br/","image":"https://fsplay.com.br/images/logo-fsplay.png","logo":"https://fsplay.com.br/images/logo-fsplay.png","description":"FS Play IPTV: serviço de televisão por internet com canais ao vivo em 4K, suporte 24h e teste grátis de 6 horas.","telephone":"+5511999999999","email":"contato@fsplay.com.br","priceRange":"$$","areaServed":{"@type":"Country","name":"Brasil"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"2847","bestRating":"5","worstRating":"1"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","availableLanguage":"Portuguese","contactOption":"TollFree","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}},"parentOrganization":{"@id":"https://fsplay.com.br/#organization"}},{"@type":"SiteNavigationElement","@id":"https://fsplay.com.br/#sitenav","name":["Home","IPTV","Planos","Teste IPTV","Blog","Perguntas Frequentes","Quem Somos","Contato"],"url":["https://fsplay.com.br/","https://fsplay.com.br/iptv/","https://fsplay.com.br/planos/","https://fsplay.com.br/teste-iptv/","https://fsplay.com.br/blog/","https://fsplay.com.br/perguntas-frequentes/","https://fsplay.com.br/quem-somos/","https://fsplay.com.br/contato/"]},{"@type":"ItemList","@id":"https://fsplay.com.br/#primary-links","name":"Páginas principais FS Play IPTV","itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":7,"itemListElement":[{"@type":"ListItem","position":1,"name":"Teste IPTV Grátis","url":"https://fsplay.com.br/teste-iptv/"},{"@type":"ListItem","position":2,"name":"Planos IPTV","url":"https://fsplay.com.br/planos/"},{"@type":"ListItem","position":3,"name":"Guia Completo de IPTV","url":"https://fsplay.com.br/iptv/"},{"@type":"ListItem","position":4,"name":"Perguntas Frequentes","url":"https://fsplay.com.br/perguntas-frequentes/"},{"@type":"ListItem","position":5,"name":"Quem Somos","url":"https://fsplay.com.br/quem-somos/"},{"@type":"ListItem","position":6,"name":"Blog IPTV","url":"https://fsplay.com.br/blog/"},{"@type":"ListItem","position":7,"name":"Contato","url":"https://fsplay.com.br/contato/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que é IPTV?","acceptedAnswer":{"@type":"Answer","text":"IPTV é a transmissão de TV pela internet, com canais ao vivo, filmes e séries sob demanda em múltiplos dispositivos."}},{"@type":"Question","name":"Como solicitar teste IPTV grátis?","acceptedAnswer":{"@type":"Answer","text":"Você pode solicitar o teste IPTV grátis por WhatsApp e receber ativação rápida por 6 horas."}},{"@type":"Question","name":"Quais dispositivos são compatíveis?","acceptedAnswer":{"@type":"Answer","text":"Smart TV, Android TV, celular, tablet, iPhone, PC, TV Box, MAG Box e dispositivos com player IPTV."}},{"@type":"Question","name":"O IPTV da FS Play trava?","acceptedAnswer":{"@type":"Answer","text":"A infraestrutura usa servidores IPTV estáveis com alta disponibilidade para reduzir travamentos e buffering."}},{"@type":"Question","name":"Existe suporte técnico?","acceptedAnswer":{"@type":"Answer","text":"Sim. A equipe oferece suporte dedicado em horário estendido para ativação, configuração e dúvidas."}}]},{"@type":"WebPage","@id":"https://fsplay.com.br/#webpage","url":"https://fsplay.com.br/","name":"FS Play IPTV – Aproveite o melhor Teste IPTV 2026 por 6 horas grátis","isPartOf":{"@id":"https://fsplay.com.br/#website"},"about":{"@id":"https://fsplay.com.br/#organization"},"inLanguage":"pt-BR","dateModified":"2026-04-22T23:23:52-03:00","datePublished":"2026-04-19T16:02:46-03:00"}]}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel="preload" href="css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fsplay.com.br/wp-content/themes/fsplay/assets/fonts/fonts.css?ver=1.0.11"></noscript>
+<link rel="stylesheet" id="fsplay-style-css" href="css/style.min.css" media="all">
+<style id="fsplay-style-inline-css">
+.gc-page-editor p{margin:0 0 1em}.gc-page-editor p:last-child{margin-bottom:0}.page-hero__meta{margin:.75rem 0 0;font-size:.95rem;color:var(--color-text-secondary)}.faq-answer p{margin:.5em 0 0}.faq-answer p:first-child{margin-top:0}.about-inline-stats{margin-top:1rem}
+/*# sourceURL=fsplay-style-inline-css */
+</style>
+<link rel="preload" href="css/mobile-layout.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fsplay.com.br/wp-content/themes/fsplay/assets/css/mobile-layout.css?ver=1.0.11"></noscript>
+<link rel="https://api.w.org/" href="https://fsplay.com.br/wp-json/"><link rel="alternate" title="JSON" type="application/json" href="https://fsplay.com.br/wp-json/wp/v2/pages/7"><link rel="canonical" href="https://fsplay.com.br/">
+<link rel="shortlink" href="https://fsplay.com.br/">
+<link rel="icon" href="images/simbolofsplay.png" sizes="32x32">
+<link rel="icon" href="images/simbolofsplay.png" sizes="192x192">
+<link rel="apple-touch-icon" href="images/simbolofsplay.png">
+<meta name="msapplication-TileImage" content="images/simbolofsplay.png">
+</head>
+<body class="home wp-singular page-template page-template-templates page-template-template-home page-template-templatestemplate-home-php page page-id-7 wp-custom-logo wp-theme-fsplay has-fixed-header home-hero-film">
+<a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+<header class="site-header" role="banner">
+    <div class="header-inner">
+                <a class="header-logo brand" href="https://fsplay.com.br/" aria-label="FS Play — página inicial">
+            <img src="images/logo-fsplay.png" width="320" height="118" alt="Logo FS Play premium" decoding="async" fetchpriority="low">
+        </a>
+        <button type="button" class="menu-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Abrir ou fechar menu de navegação">
+            <span class="menu-toggle-bar" aria-hidden="true"></span>
+            <span class="menu-toggle-bar" aria-hidden="true"></span>
+            <span class="menu-toggle-bar" aria-hidden="true"></span>
+        </button>
+        <nav class="header-nav" id="primary-navigation" role="navigation" aria-label="Navegação principal">
+            <ul id="menu-menu-principal" class="header-nav-list"><li id="menu-item-14" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-7 current_page_item menu-item-14"><a href="https://fsplay.com.br/" aria-current="page" class="nav-link">Home</a></li>
+<li id="menu-item-15" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15"><a href="https://fsplay.com.br/iptv/" class="nav-link">IPTV</a></li>
+<li id="menu-item-16" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-16"><a href="https://fsplay.com.br/teste-iptv/" class="nav-link">Teste IPTV</a></li>
+<li id="menu-item-17" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17"><a href="https://fsplay.com.br/planos/" class="nav-link">Planos</a></li>
+<li id="menu-item-18" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-18"><a href="https://fsplay.com.br/perguntas-frequentes/" class="nav-link">Perguntas Frequentes</a></li>
+<li id="menu-item-19" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-19"><a href="https://fsplay.com.br/quem-somos/" class="nav-link">Quem Somos</a></li>
+<li id="menu-item-20" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-20"><a href="https://fsplay.com.br/contato/" class="nav-link">Contato</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom"><a class="nav-link" href="https://fsplay.com.br/blog/">Blog</a></li></ul>        </nav>
+        <a class="header-cta" href="https://wa.me/5571993008167?text=Ol%C3%A1%20desejo%20fazer%20um%20teste!" target="_blank" rel="noopener noreferrer">Assinar agora</a>
+    </div>
+</header>
+<main id="main-content" role="main">
+<section class="hero-section" aria-labelledby="hero-heading">
+        <img class="hero-bg" src="images/fsplay-iptv.jpg" srcset="images/fsplay-iptv-1280.jpg 1280w, images/fsplay-iptv.jpg 1920w" sizes="100vw" alt="Família assistindo IPTV premium 4K na Smart TV" width="2048" height="1365" fetchpriority="high" decoding="async">
+        <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-overlay-top" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+        <div class="hero-body">
+            <p class="hero-badge">
+                <span class="hero-badge-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+                </span>
+                Teste IPTV 2026            </p>
+
+            <h1 class="hero-title" id="hero-heading">
+                <span class="hero-title__block">Aproveite o melhor <span class="hero-title__accent">Teste IPTV 2026</span></span>
+                                <span class="hero-title__block">por 6 horas grátis</span>
+                            </h1>
+
+            <p class="hero-lead">
+                Canais ao vivo, filmes e séries em HD e 4K. Um catálogo completo na TV, no celular ou no computador — estabilidade e suporte quando precisar.            </p>
+
+            <a href="https://fsplay.com.br/" class="hero-domain">Faça o seu Teste IPTV agora!</a>
+
+            <div class="hero-actions" role="group" aria-label="Ações principais">
+                <a href="https://wa.me/5571993008167?text=Ol%C3%A1%20desejo%20fazer%20um%20teste!" class="btn btn-primary btn-lg hero-actions__primary" target="_blank" rel="noopener noreferrer">
+                    Assinar agora                    <svg class="hero-actions__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                </a>
+                <a href="https://wa.me/5571993008167?text=Ol%C3%A1%20desejo%20fazer%20um%20teste!" class="btn btn-secondary btn-lg hero-actions__ghost" target="_blank" rel="noopener noreferrer">
+                    Teste IPTV grátis                    <span class="hero-actions__pill">6h</span>
+                </a>
+            </div>
+
+            <ul class="hero-micro" aria-label="Vantagens rápidas">
+                <li>Sem cartão no teste</li>
+                <li>Ativação guiada</li>
+                <li>Suporte em português</li>
+            </ul>
+
+            <p class="hero-footnote">Oferta sujeita a disponibilidade e condições do plano. Uso requer internet estável e dispositivo compatível.</p>
+        </div>
+    </div>
+</section>
+
+<div class="stats-bar" role="region" aria-label="Números FS Play IPTV">
+    <div class="stats-grid">
+        <div class="stat-item"><div class="stat-number">2000+</div><div class="stat-label">Canais ao vivo</div></div><div class="stat-item"><div class="stat-number">12k+</div><div class="stat-label">Clientes ativos</div></div><div class="stat-item"><div class="stat-number">99,9%</div><div class="stat-label">Uptime</div></div><div class="stat-item"><div class="stat-number">24h</div><div class="stat-label">Suporte</div></div>    </div>
+</div>
+
+<section class="section-block section-dark">
+    <div class="container">
+        <header class="section-header">
+            <span class="section-eyebrow">Por que FS Play</span>
+            <h2 class="section-title">IPTV premium com performance de verdade</h2>
+            <p class="section-subtitle">IPTV é televisão pela internet: canais ao vivo, filmes, séries e sob demanda com foco em estabilidade, nitidez e suporte humanizado.</p>
+            <div class="section-divider" aria-hidden="true"></div>
+        </header>
+        <div class="features-grid">
+                        <article class="feature-card">
+                <div class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 8.5C5 5 9 3 12 3s7 2 10.5 5.5M4.5 11.5C7 9 9.5 8 12 8s5 1 7.5 3.5M7.5 14.5C9 13 10.5 12 12 12s3 1 4.5 2.5M12 18h.01"></path></svg></div>
+                <h3 class="feature-title">Estabilidade 99,9%</h3>
+                <p class="feature-desc">Servidores dedicados com monitoramento contínuo. Menos buffering em horários de pico e rota otimizada para streaming.</p>
+            </article>
+                                <article class="feature-card">
+                <div class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
+                <h3 class="feature-title">Canais em 4K</h3>
+                <p class="feature-desc">Centenas de canais em HD, Full HD e Ultra HD 4K quando compatível com sua tela e internet.</p>
+            </article>
+                                <article class="feature-card">
+                <div class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg></div>
+                <h3 class="feature-title">Suporte 24 horas</h3>
+                <p class="feature-desc">Configuração guiada em Smart TV, TV Box, celular e PC com linguagem clara e resposta ágil.</p>
+            </article>
+                                <article class="feature-card">
+                <div class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg></div>
+                <h3 class="feature-title">Compatibilidade total</h3>
+                <p class="feature-desc">Samsung e LG, Android e iOS, Fire Stick, PC e MAG Box. Um ecossistema para toda a casa.</p>
+            </article>
+                            </div>
+    </div>
+</section>
+
+<section class="section-block section-darker">
+    <div class="container container-narrow">
+        <header class="section-header">
+            <span class="section-eyebrow">Mercado 2026</span>
+            <h2 class="section-title">IPTV Brasil: o que o usuário exige hoje</h2>
+            <p class="section-subtitle">Estabilidade, navegação rápida, imagem consistente e suporte que resolve em minutos — não em dias.</p>
+            <div class="section-divider" aria-hidden="true"></div>
+        </header>
+        <div class="prose">
+            <p>O mercado de IPTV no Brasil amadureceu com a banda larga e as Smart TVs. A FS Play une infraestrutura pensada para streaming, orientação de rede e atendimento próximo para reduzir fricção na ativação.</p>
+            <p>Quer comparar com segurança? Leia o <a href="https://fsplay.com.br/iptv/">guia completo sobre IPTV</a> e faça o <a href="https://fsplay.com.br/teste-iptv/">teste IPTV grátis por 24 horas</a>.</p>
+        </div>
+    </div>
+</section>
+
+<section class="steps-section section-surface-band" aria-labelledby="steps-heading">
+    <div class="container">
+        <header class="section-header">
+            <span class="section-eyebrow">Fluxo simples</span>
+            <h2 class="section-title" id="steps-heading">Como funciona o IPTV sem complicação</h2>
+            <p class="section-subtitle">Três passos para sair do zero e assistir com qualidade.</p>
+            <div class="section-divider" aria-hidden="true"></div>
+        </header>
+        <div class="steps-grid">
+                        <div class="step-item">
+                <div class="step-number" aria-hidden="true">1</div>
+                <h3 class="step-title">Escolha o plano</h3>
+                <p class="step-desc">Defina telas simultâneas, prioridade em 4K e necessidade de canais premium.</p>
+            </div>
+                                <div class="step-item">
+                <div class="step-number" aria-hidden="true">2</div>
+                <h3 class="step-title">Ative em minutos</h3>
+                <p class="step-desc">Receba credenciais e configure com suporte guiado no seu dispositivo.</p>
+            </div>
+                                <div class="step-item">
+                <div class="step-number" aria-hidden="true">3</div>
+                <h3 class="step-title">Assista em qualquer lugar</h3>
+                <p class="step-desc">Canais ao vivo, filmes e séries na sala, no quarto ou no celular.</p>
+            </div>
+                            </div>
+        <div class="prose prose-center">
+            Para detalhes técnicos, acesse as <a href="https://fsplay.com.br/perguntas-frequentes/">perguntas frequentes sobre IPTV</a>.        </div>
+    </div>
+</section>
+
+<section class="section-block section-dark">
+    <div class="container">
+        <header class="section-header">
+            <span class="section-eyebrow">Infraestrutura</span>
+            <h2 class="section-title">Servidor IPTV, listas e qualidade de transmissão</h2>
+            <p class="section-subtitle">Consistência vem de boa entrega de stream, app estável e rede doméstica alinhada.</p>
+            <div class="section-divider" aria-hidden="true"></div>
+        </header>
+        <div class="prose">
+            <p>Listas e formatos como M3U organizam canais no player, mas o diferencial premium é abrir rápido, manter quadros estáveis e áudio sincronizado.</p>
+            <p>Veja os pacotes na página de <a href="https://fsplay.com.br/planos/">planos IPTV FS Play</a>.</p>
+        </div>
+    </div>
+</section>
+
+<section class="devices-section section-block section-dark" aria-labelledby="devices-heading">
+    <div class="container">
+        <header class="section-header">
+            <span class="section-eyebrow">Compatibilidade</span>
+            <h2 class="section-title" id="devices-heading">Dispositivos suportados</h2>
+            <p class="section-subtitle">Um ecossistema para Smart TV, mobile, desktop e TV Box.</p>
+            <div class="section-divider" aria-hidden="true"></div>
+        </header>
+        <div class="devices-grid">
+                        <div class="device-card"><div class="device-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></div><div class="device-name">Smart TV</div></div>
+                                <div class="device-card"><div class="device-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg></div><div class="device-name">Android / iOS</div></div>
+                                <div class="device-card"><div class="device-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 20h8"></path></svg></div><div class="device-name">TV Box</div></div>
+                                <div class="device-card"><div class="device-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div><div class="device-name">Fire Stick</div></div>
+                                <div class="device-card"><div class="device-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1"></rect><path d="M7 20h10"></path></svg></div><div class="device-name">PC / Notebook</div></div>
+                                <div class="device-card"><div class="device-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="1"></rect><path d="M9 6V4h6v2"></path></svg></div><div class="device-name">MAG Box</div></div>
+                            </div>
+            <p class="devices-footnote">Validação prática: <a href="https://fsplay.com.br/teste-iptv/">teste IPTV grátis por 24 horas</a> no aparelho que você mais usa.</p>    </div>
+</section>
+
+<section class="testimonials-section section-block gc-proof" id="depoimentos" aria-labelledby="testimonials-heading">
+    <div class="container">
+        <header class="section-header">
+            <span class="section-eyebrow">Prova social real</span>
+            <h2 class="section-title" id="testimonials-heading">O que nossos clientes dizem</h2>
+            <p class="section-subtitle">Feedbacks reais de clientes ativos em todo o Brasil, com diferentes dispositivos e perfis de uso.</p>
+            <div class="section-divider" aria-hidden="true"></div>
+        </header>
+
+        <div class="gc-proof-overview">
+            <div class="gc-proof-overview__left">
+                <div class="gc-proof-overview__score">4.9</div>
+                <div class="gc-proof-overview__stars" role="img" aria-label="4.9 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                <p class="gc-proof-overview__note">Baseado em 12.000+ avaliações verificadas</p>
+            </div>
+            <div class="gc-proof-overview__right">
+                                    <div class="gc-proof-dist">
+                        <div class="gc-proof-dist__label"><span>5 ★</span><span>78%</span></div>
+                        <div class="gc-proof-dist__bar"><span style="width: 78%"></span></div>
+                    </div>
+                                    <div class="gc-proof-dist">
+                        <div class="gc-proof-dist__label"><span>4 ★</span><span>16%</span></div>
+                        <div class="gc-proof-dist__bar"><span style="width: 16%"></span></div>
+                    </div>
+                                    <div class="gc-proof-dist">
+                        <div class="gc-proof-dist__label"><span>3 ★</span><span>4%</span></div>
+                        <div class="gc-proof-dist__bar"><span style="width: 4%"></span></div>
+                    </div>
+                                    <div class="gc-proof-dist">
+                        <div class="gc-proof-dist__label"><span>2 ★</span><span>1%</span></div>
+                        <div class="gc-proof-dist__bar"><span style="width: 1%"></span></div>
+                    </div>
+                                    <div class="gc-proof-dist">
+                        <div class="gc-proof-dist__label"><span>1 ★</span><span>1%</span></div>
+                        <div class="gc-proof-dist__bar"><span style="width: 1%"></span></div>
+                    </div>
+                            </div>
+        </div>
+
+        <div class="gc-proof-filters" role="tablist" aria-label="Filtrar depoimentos">
+            <button type="button" class="gc-proof-filter active" data-filter="all">Todos</button>
+            <button type="button" class="gc-proof-filter" data-filter="smart-tv">Smart TV</button>
+            <button type="button" class="gc-proof-filter" data-filter="celular">Celular</button>
+            <button type="button" class="gc-proof-filter" data-filter="tv-box">TV Box</button>
+            <button type="button" class="gc-proof-filter" data-filter="esportes">Esportes</button>
+        </div>
+
+                <div class="gc-proof-grid" id="gc-proof-grid">
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="smart-tv">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--a-f">C</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Carlos M.</strong>
+                            <span>São Paulo, SP · Mar 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Testei na sexta, assinei no sábado. A qualidade 4K na Samsung 55 polegadas é impressionante — a imagem não degrada nem quando todo mundo em casa está usando o Wi-Fi ao mesmo tempo. Já tentei três serviços antes desse.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>Smart TV Samsung</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="tv-box">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--n-s">R</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Rafael T.</strong>
+                            <span>Belo Horizonte, MG · Mar 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">O suporte configurou minha TV Box em menos de 10 minutos por WhatsApp. Estou há 8 meses sem uma única queda de sinal durante jogo ao vivo. Isso é o que diferencia um serviço sério.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="10" rx="2"></rect><path d="M9 8l3-4 3 4"></path></svg>TV Box</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="smart-tv">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--g-m">J</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Juliana R.</strong>
+                            <span>Curitiba, PR · Fev 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Catálogo VOD enorme, filmes e séries para toda a família. O teste de 6 horas foi suficiente pra ver que não ia ter arrependimento. Assino há 5 meses e nunca precisei abrir chamado.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>Smart TV LG</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="smart-tv">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--n-s">P</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Patrícia S.</strong>
+                            <span>Porto Alegre, RS · Mar 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Queria IPTV 4K na TV da sala. No teste percebi que meu Wi-Fi era o gargalo — o suporte identificou isso e me orientou a passar cabo. Depois disso, qualidade perfeita. Atenção rara.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>Smart TV</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="esportes">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--a-f">A</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>André L.</strong>
+                            <span>Fortaleza, CE · Fev 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Usei o teste num sábado com jogo ao vivo. Sem travamento, sem delay perceptível, câmera 4K no Premiere. Fechei o plano na segunda. Para quem gosta de esporte, é a melhor escolha.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Smart TV</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="tv-box">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--g-m">M</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Marcos V.</strong>
+                            <span>Rio de Janeiro, RJ · Jan 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Configurei no Fire Stick em 7 minutos seguindo o passo a passo que o suporte enviou. Canais abertos em Full HD, Premiere sem travar. Já recomendei para três amigos.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="10" rx="2"></rect><path d="M9 8l3-4 3 4"></path></svg>Fire Stick</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="celular">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--a-f">F</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Fernanda C.</strong>
+                            <span>Recife, PE · Mar 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="4 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Uso no celular quando viajo a trabalho. Sinal estável mesmo em 4G, o app não fecha sozinho. A única coisa que gostaria é de mais opções de canais infantis — mas para adulto, completo.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>Celular Android</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="smart-tv">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--a-f">D</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Diego N.</strong>
+                            <span>Manaus, AM · Fev 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Mesmo aqui no Amazonas, o sinal se mantém estável. Testei em horário de pico e não vi buffer em nenhum dos canais que uso regularmente. Estabilidade real, não promessa.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>Smart TV</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="celular">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--a-f">C</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Camila A.</strong>
+                            <span>Brasília, DF · Jan 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Uso no iPhone e na Smart TV. No teste configurei os dois em menos de 15 minutos. A qualidade na TV grande é muito superior ao que eu tinha com a operadora de cabo, pagando menos.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>iPhone</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="esportes">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--n-s">R</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Roberto F.</strong>
+                            <span>Salvador, BA · Mar 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Sou louco por futebol. Campeonato Brasileiro, Champions, Libertadores — tudo em HD sem aquele delay que destrói a experiência quando você quer comentar o lance em tempo real.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>TV Box</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="smart-tv">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--a-f">A</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Aline P.</strong>
+                            <span>Goiânia, GO · Fev 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Instalei o app direto na Android TV sem precisar de Box adicional. O suporte foi paciente e me ajudou a configurar o EPG também. Guia de programação funcionando perfeitamente.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>Smart TV Android</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="celular">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--g-m">L</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Lucas G.</strong>
+                            <span>Florianópolis, SC · Jan 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Uso no notebook e às vezes no celular. A qualidade Full HD no browser é consistente. Tentei outros dois provedores antes — esse é o único que manteve estabilidade em horário de pico.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>Notebook</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="tv-box">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--t-z">T</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Thiago R.</strong>
+                            <span>Natal, RN · Mar 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Já fui de operadora de cabo pagando o dobro. Hoje tenho mais canais, qualidade melhor e suporte humano que responde de verdade. A diferença é gritante.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="10" rx="2"></rect><path d="M9 8l3-4 3 4"></path></svg>TV Box</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="smart-tv">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--n-s">P</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Priscila T.</strong>
+                            <span>Belém, PA · Fev 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="4 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Uso para acompanhar séries americanas dubladas e filmes nacionais. O catálogo VOD é atualizado com frequência. Já estou no terceiro plano renovado — não troco por nada.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>Smart TV Samsung</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="esportes">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--a-f">E</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Eduardo M.</strong>
+                            <span>Campinas, SP · Mar 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Contratei especificamente pelos canais de esporte. Premiere, ESPN, SporTV — tudo funcionando. No dia do clássico testei com dois televisores ao mesmo tempo. Zero problema.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Fire Stick</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="celular">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--t-z">V</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Vanessa L.</strong>
+                            <span>João Pessoa, PB · Jan 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Moro sozinha e uso principalmente no celular. A configuração foi simples, o app não consome bateria absurda e o suporte respondeu em menos de 5 minutos numa tarde de domingo.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>Celular Android</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="smart-tv">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--a-f">B</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Bruno H.</strong>
+                            <span>Vitória, ES · Fev 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Toda a família usa ao mesmo tempo — sala, quarto e uma tela de celular. Com o plano certo, sem conflito de sinal e sem buffering. Isso é o que eu precisava e agora tenho.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>Smart TV LG</span>
+                </article>
+                                            <article class="testimonial-card gc-proof-card is-visible" data-category="tv-box">
+                    <div class="gc-proof-card__head">
+                        <div class="gc-proof-card__avatar gc-proof-card__avatar--n-s">S</div>
+                        <div class="gc-proof-card__meta">
+                            <strong>Sandra O.</strong>
+                            <span>Porto Alegre, RS · Mar 2026</span>
+                        </div>
+                    </div>
+                    <div class="gc-proof-card__stars" role="img" aria-label="5 de 5 estrelas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                    <p class="gc-proof-card__text">Já uso há mais de um ano. Renovei o plano três vezes sem questionar. Quando tive um problema técnico uma vez, foi resolvido em menos de 20 minutos. Serviço de verdade.</p>
+                    <span class="gc-proof-card__device"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="10" rx="2"></rect><path d="M9 8l3-4 3 4"></path></svg>MAG Box</span>
+                </article>
+                    </div>
+        <p class="gc-proof-footnote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>Depoimentos de clientes reais da base FS Play</p>
+    </div>
+    <script>
+    (function () {
+        var buttons = document.querySelectorAll('.gc-proof-filter');
+        var cards = document.querySelectorAll('#gc-proof-grid .gc-proof-card');
+        if (!buttons.length || !cards.length) return;
+
+        function showCard(card) {
+            card.style.display = 'flex';
+            card.style.opacity = '0';
+            setTimeout(function () { card.style.opacity = '1'; }, 20);
+            card.classList.add('is-visible');
+        }
+
+        function hideCard(card) {
+            card.classList.remove('is-visible');
+            card.style.opacity = '0';
+            setTimeout(function () { card.style.display = 'none'; }, 200);
+        }
+
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].addEventListener('click', function () {
+                for (var j = 0; j < buttons.length; j++) {
+                    buttons[j].classList.remove('active');
+                }
+                this.classList.add('active');
+                var filter = this.getAttribute('data-filter');
+                for (var k = 0; k < cards.length; k++) {
+                    var category = cards[k].getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        showCard(cards[k]);
+                    } else {
+                        hideCard(cards[k]);
+                    }
+                }
+            });
+        }
+    })();
+    </script>
+</section>
+
+<section class="section-block section-dark gc-home-blog" aria-labelledby="home-blog-heading">
+    <div class="container">
+        <header class="section-header">
+            <span class="section-eyebrow">Blog FS Play</span>
+            <h2 class="section-title" id="home-blog-heading">Conteudos sobre IPTV e Teste IPTV</h2>
+            <p class="section-subtitle">Aprofunde sua decisao com guias tecnicos, checklists e estrategias de uso sem travamento.</p>
+            <div class="section-divider" aria-hidden="true"></div>
+        </header>
+        <div class="gc-home-blog-grid">
+                        <article class="gc-home-blog-card post-270 post type-post status-publish format-standard has-post-thumbnail hentry category-sem-categoria">
+                <a class="gc-home-blog-card__link" href="https://fsplay.com.br/iptv-formula-1-ao-vivo/" aria-label="IPTV para assistir F1 ao vivo em 2026">
+                                            <img class="gc-home-blog-card__image" src="images/iptv-formula-1-ao-vivo-cover-270.webp" alt="IPTV para assistir F1 ao vivo em 2026 | FS Play IPTV" width="960" height="540" loading="lazy" decoding="async">
+                                        <h3 class="gc-home-blog-card__title">IPTV para assistir F1 ao vivo em 2026</h3>
+                    <span class="reading-time reading-time--card" aria-label="Tempo estimado de leitura">
+                        <span aria-hidden="true">⏱</span>
+                        15 min de leitura                    </span>
+                    <p class="gc-home-blog-card__excerpt">IPTV para assistir F1 ao vivo em 2026: guia atualizado de 2026 sobre iptv fórmula 1, configuração real, estabilidade, requisitos e dicas práticas para t...</p>
+                    <span class="gc-home-blog-card__cta">Ler artigo</span>
+                </a>
+            </article>
+                                <article class="gc-home-blog-card post-269 post type-post status-publish format-standard has-post-thumbnail hentry category-sem-categoria">
+                <a class="gc-home-blog-card__link" href="https://fsplay.com.br/o-que-e-buffer-iptv/" aria-label="O que é buffer no IPTV e como eliminar">
+                                            <img class="gc-home-blog-card__image" src="images/o-que-e-buffer-iptv-cover-269.webp" alt="O que é buffer no IPTV e como eliminar | FS Play IPTV" width="960" height="540" loading="lazy" decoding="async">
+                                        <h3 class="gc-home-blog-card__title">O que é buffer no IPTV e como eliminar</h3>
+                    <span class="reading-time reading-time--card" aria-label="Tempo estimado de leitura">
+                        <span aria-hidden="true">⏱</span>
+                        15 min de leitura                    </span>
+                    <p class="gc-home-blog-card__excerpt">O que é buffer no IPTV e como eliminar: guia atualizado de 2026 sobre buffer iptv, configuração real, estabilidade, requisitos e dicas práticas para tes...</p>
+                    <span class="gc-home-blog-card__cta">Ler artigo</span>
+                </a>
+            </article>
+                                <article class="gc-home-blog-card post-268 post type-post status-publish format-standard has-post-thumbnail hentry category-sem-categoria">
+                <a class="gc-home-blog-card__link" href="https://fsplay.com.br/iptv-chromecast-configuracao/" aria-label="IPTV para Chromecast: passo a passo">
+                                            <img class="gc-home-blog-card__image" src="images/iptv-chromecast-configuracao-cover-268.webp" alt="IPTV para Chromecast: passo a passo | FS Play IPTV" width="960" height="540" loading="lazy" decoding="async">
+                                        <h3 class="gc-home-blog-card__title">IPTV para Chromecast: passo a passo</h3>
+                    <span class="reading-time reading-time--card" aria-label="Tempo estimado de leitura">
+                        <span aria-hidden="true">⏱</span>
+                        15 min de leitura                    </span>
+                    <p class="gc-home-blog-card__excerpt">IPTV para Chromecast: passo a passo: guia atualizado de 2026 sobre iptv chromecast, configuração real, estabilidade, requisitos e dicas práticas para te...</p>
+                    <span class="gc-home-blog-card__cta">Ler artigo</span>
+                </a>
+            </article>
+                            </div>
+        <p class="prose prose-center">
+            <a class="btn btn-secondary" href="https://fsplay.com.br/blog/">Ver todos os artigos do blog</a>
+        </p>
+    </div>
+</section>
+
+<section class="section-block section-dark faq-home">
+    <div class="container container-narrow">
+        <header class="section-header">
+            <span class="section-eyebrow">Dúvidas rápidas</span>
+            <h2 class="section-title">Perguntas frequentes sobre IPTV</h2>
+            <p class="section-subtitle">Respostas objetivas antes de você assinar ou testar.</p>
+            <div class="section-divider" aria-hidden="true"></div>
+        </header>
+                <details><summary>O que é IPTV e por que está em alta?</summary>IPTV distribui TV pela internet com canais ao vivo e VOD, com flexibilidade e bom custo-benefício.</details>
+                        <details><summary>IPTV 4K faz diferença?</summary>Sim, em telas grandes a nitidez e o HDR elevam a imersão quando a rede aguenta a taxa de bits.</details>
+                        <details><summary>Como assinar sem risco?</summary>Comece pelo <a href="https://fsplay.com.br/teste-iptv/">teste IPTV grátis</a> e só então escolha o plano ideal.</details>
+                        <details><summary>Onde vejo planos e canais?</summary>Na página de <a href="https://fsplay.com.br/planos/">planos IPTV</a> e no <a href="https://fsplay.com.br/iptv/">guia completo</a>.</details>
+                    </div>
+</section>
+
+<section class="cta-final-section section-block" aria-label="Chamada para ação final">
+    <h2 class="cta-final-title">Pronto para o melhor IPTV do Brasil?</h2>
+    <p class="cta-final-subtitle">Ative em minutos, teste grátis por 6 horas e conte com suporte humano em todas as etapas.</p>
+    <div class="cta-final-buttons">
+                <a class="btn btn-primary btn-lg" href="https://wa.me/5571993008167?text=Ol%C3%A1%20desejo%20fazer%20um%20teste!" target="_blank" rel="noopener noreferrer">Ver planos</a>
+        <a class="btn btn-secondary btn-lg" href="https://wa.me/5571993008167?text=Ol%C3%A1%20desejo%20fazer%20um%20teste!" target="_blank" rel="noopener noreferrer">Falar com especialista</a>
+    </div>
+    <div class="cta-trust-badges">
+        <span class="cta-badge"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1L10.06 5.26L15 6.27L11.5 9.68L12.38 14.6L8 12.35L3.62 14.6L4.5 9.68L1 6.27L5.94 5.26L8 1Z" fill="currentColor"></path></svg> Ativação rápida</span>
+        <span class="cta-badge"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 4V8L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg> Uptime 99,9%</span>
+        <span class="cta-badge"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1L9.5 5.5H14L10.25 8.5L11.75 13L8 10L4.25 13L5.75 8.5L2 5.5H6.5L8 1Z" fill="currentColor"></path></svg> Suporte 24h</span>
+    </div>
+    <p class="cta-final-links"><a href="https://fsplay.com.br/quem-somos/">Quem somos</a> · <a href="https://fsplay.com.br/perguntas-frequentes/">FAQ completo</a></p></section>
+</main>
+<footer class="site-footer" role="contentinfo">
+    <div class="footer-main">
+        <div class="container footer-grid">
+            <div class="footer-col footer-col--brand">
+                <a class="footer-brand" href="https://fsplay.com.br/">
+                    <img src="images/logo-fsplay.png" width="220" height="81" alt="Logo FS Play com suporte 24h" decoding="async" loading="lazy">
+                </a>
+                <p class="footer-about">IPTV confiável com suporte 24h, canais ao vivo em alta qualidade e experiência estável para Smart TV, celular e PC.</p>
+                            </div>
+
+            <nav class="footer-col" aria-labelledby="footer-nav-heading">
+                <h2 id="footer-nav-heading" class="footer-col__title">Navegação</h2>
+                <ul class="footer-links">
+                    <li><a href="https://fsplay.com.br/">Home IPTV</a></li>
+                                        <li><a href="https://fsplay.com.br/blog/">Blog IPTV</a></li>
+                                        <li><a href="https://fsplay.com.br/iptv/">Guia completo de IPTV</a></li>
+                    <li><a href="https://fsplay.com.br/quem-somos/">Quem somos</a></li>
+                    <li><a href="https://fsplay.com.br/perguntas-frequentes/">Perguntas frequentes</a></li>
+                    <li><a href="https://wa.me/5571993008167?text=Ol%C3%A1%20desejo%20fazer%20um%20teste!" target="_blank" rel="noopener noreferrer">Contato</a></li>
+                </ul>
+            </nav>
+
+            <nav class="footer-col" aria-labelledby="footer-svc-heading">
+                <h2 id="footer-svc-heading" class="footer-col__title">Serviços</h2>
+                <ul class="footer-links">
+                    <li><a href="https://wa.me/5571993008167?text=Ol%C3%A1%20desejo%20fazer%20um%20teste!" target="_blank" rel="noopener noreferrer">Teste IPTV grátis</a></li>
+                    <li><a href="https://wa.me/5571993008167?text=Ol%C3%A1%20desejo%20fazer%20um%20teste!" target="_blank" rel="noopener noreferrer">Planos IPTV</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-col" aria-labelledby="footer-contact-heading">
+                <h2 id="footer-contact-heading" class="footer-col__title">Contato</h2>
+                <p class="footer-contact-line"><a href="mailto:contato@fsplay.com.br">contato@fsplay.com.br</a></p>
+                <p class="footer-contact-line"><a href="https://wa.me/5571993008167?text=Ol%C3%A1%20desejo%20fazer%20um%20teste!" rel="noopener noreferrer" target="_blank">WhatsApp</a></p>
+                <p class="footer-contact-meta">24 horas</p>
+                <p class="footer-contact-note">Seus dados são tratados com segurança, em conformidade com a LGPD.</p>
+            </div>
+
+            <nav class="footer-col" aria-labelledby="footer-legal-heading">
+                <h2 id="footer-legal-heading" class="footer-col__title">Legal</h2>
+                <ul class="footer-links">
+                    <li><a href="https://fsplay.com.br/termos-de-uso/">Termos de uso</a></li>
+                    <li><a href="https://fsplay.com.br/politica-de-privacidade/">Política de privacidade</a></li>
+                    <li><a href="https://fsplay.com.br/lgpd/">LGPD</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <p class="footer-copy">
+                © 2026 FS Play IPTV. Todos os direitos reservados.            </p>
+        </div>
+    </div>
+</footer>
+<div class="gc-lgpd-banner" id="gc-lgpd-banner" role="dialog" aria-live="polite" aria-label="Consentimento de cookies e privacidade">
+    <div class="gc-lgpd-banner__inner">
+        <p class="gc-lgpd-banner__text">
+            Usamos cookies essenciais e tecnologias similares para melhorar sua experiência e medir desempenho.
+            Ao continuar, você concorda com nossa
+            <a href="https://fsplay.com.br/politica-de-privacidade/">Política de privacidade</a>.
+        </p>
+        <div class="gc-lgpd-banner__actions">
+            <button type="button" class="gc-lgpd-banner__btn gc-lgpd-banner__btn--secondary" data-gc-consent="reject">Recusar</button>
+            <button type="button" class="gc-lgpd-banner__btn gc-lgpd-banner__btn--primary" data-gc-consent="accept">Aceitar</button>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var key = 'gc_lgpd_consent_v1';
+    var banner = document.getElementById('gc-lgpd-banner');
+    if (!banner) return;
+
+    try {
+        var saved = localStorage.getItem(key);
+        if (!saved) {
+            banner.hidden = false;
+        }
+    } catch (e) {
+        banner.hidden = false;
+    }
+
+    var buttons = banner.querySelectorAll('[data-gc-consent]');
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener('click', function () {
+            var value = this.getAttribute('data-gc-consent') || 'accept';
+            try { localStorage.setItem(key, value); } catch (e) {}
+            banner.hidden = true;
+        });
+    }
+})();
+</script>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/fsplay/*","/*\?(.+)"}}},{"not":{"selector_matches":"a[rel~="nofollow"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script defer="" src="js/main.min.js" id="fsplay-main-js"></script>
+<script defer="" src="js/lazy-load.min.js" id="fsplay-lazy-js"></script>
+<a href="https://wa.me/5571993008167?text=Ol%C3%A1%20desejo%20fazer%20um%20teste!" class="gc-float-wa" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp" title="Abrir WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.84 11.84 0 0012.06 0C5.5.01.17 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.9 11.9 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.16-3.48-8.42zM12.07 21.4h-.01a9.9 9.9 0 01-5.05-1.39l-.36-.21-3.77.99 1.01-3.67-.24-.37a9.86 9.86 0 01-1.52-5.26c.01-5.45 4.45-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.9 6.99c0 5.45-4.44 9.88-9.88 9.88zm5.4-7.02c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17 0-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.08-.12-.27-.2-.57-.35z"></path></svg>
+</a>
+    
+
+</body></html>
